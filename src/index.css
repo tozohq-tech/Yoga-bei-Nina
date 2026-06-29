@@ -1,0 +1,130 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&family=Manrope:wght@300;400;500;600&family=Caveat:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Fraunces", Georgia, serif;
+  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --font-handwritten: "Caveat", cursive;
+  --font-logo: "Cormorant Garamond", serif;
+
+  --color-paper: #F8F7F4;
+  --color-charcoal: #2A2A28;
+  --color-charcoal-light: #5A5A58;
+  --color-stone: #EBE8E3;
+  --color-sand: #DFDED4;
+  --color-sage: #9CA795;
+  --color-terracotta: #C98A76;
+  --color-olive: #656E5A;
+}
+
+@layer base {
+  body {
+    background-color: var(--color-paper);
+    color: var(--color-charcoal);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+  
+  @media (pointer: fine) {
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  .clip-path-reveal {
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+  }
+  .hide-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .hide-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .noise {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.05;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+  }
+
+  /* Skeuomorphic/Book Layout elements */
+  .book-page-lines {
+    background-image: linear-gradient(rgba(156, 167, 149, 0.15) 1px, transparent 1px);
+    background-size: 100% 2.2rem;
+    line-height: 2.2rem;
+  }
+
+  .paper-card {
+    background-color: #FCFBF9;
+    border: 1px solid rgba(42, 42, 40, 0.06);
+    box-shadow: 
+      0 4px 10px rgba(42, 42, 40, 0.02),
+      0 1px 2px rgba(42, 42, 40, 0.04),
+      inset 0 1px 0 rgba(255, 255, 255, 0.8);
+    position: relative;
+  }
+
+  .deckle-shadow {
+    box-shadow: 
+      0 15px 35px rgba(42, 42, 40, 0.06), 
+      0 5px 15px rgba(42, 42, 40, 0.03),
+      -1px 0 3px rgba(42, 42, 40, 0.02),
+      1px 0 3px rgba(42, 42, 40, 0.02);
+  }
+
+  .washi-tape-top {
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%) rotate(-1.5deg);
+    width: 90px;
+    height: 24px;
+    background-color: rgba(223, 222, 212, 0.6);
+    backdrop-filter: blur(1px);
+    border-left: 2px dashed rgba(42, 42, 40, 0.15);
+    border-right: 2px dashed rgba(42, 42, 40, 0.15);
+    box-shadow: 0 1px 3px rgba(42, 42, 40, 0.04);
+    z-index: 10;
+  }
+
+  .washi-tape-angled {
+    position: absolute;
+    top: -10px;
+    left: -10px;
+    transform: rotate(-35deg);
+    width: 70px;
+    height: 22px;
+    background-color: rgba(156, 167, 149, 0.4);
+    backdrop-filter: blur(1px);
+    border-left: 1px dashed rgba(42, 42, 40, 0.1);
+    border-right: 1px dashed rgba(42, 42, 40, 0.1);
+    box-shadow: 0 1px 2px rgba(42, 42, 40, 0.03);
+    z-index: 10;
+  }
+
+  .polaroid-frame {
+    background-color: #FFFFFF;
+    padding: 12px 12px 36px 12px;
+    box-shadow: 
+      0 10px 25px rgba(42, 42, 40, 0.07),
+      0 3px 8px rgba(42, 42, 40, 0.03);
+    border: 1px solid rgba(42, 42, 40, 0.04);
+  }
+
+  .journal-grid {
+    background-image: 
+      radial-gradient(rgba(42, 42, 40, 0.06) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+}

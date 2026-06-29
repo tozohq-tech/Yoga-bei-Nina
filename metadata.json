@@ -1,0 +1,8 @@
+{
+  "name": "Remix: Remix: Yoga Bei Nina V2",
+  "description": "A premium, pedagogically-grounded yoga platform designed for educators, social workers, parents, and mindfulness practitioners.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
